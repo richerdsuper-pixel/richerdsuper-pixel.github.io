@@ -4,148 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vitrina: Telegram bot va saytlar</title>
-<meta name="claude:search" content="A catalog of Telegram bot and website demos for small businesses in Uzbek (Cyrillic and Latin), Russian and English. Visitors pick a business type, press buttons in a sample chat and watch the sample website update.">
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f3f7fa;--card:#fff;--ink:#14213d;--mute:#566179;--line:#d5e0ea;--blue:#1f4e9c;--teal:#0d7f7a;--anor:#b8324a;--chat:#dce9f2}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1626;--card:#17233a;--ink:#eaf0f8;--mute:#9db0cb;--line:#2b3b59;--blue:#6f9df0;--teal:#45c2b9;--anor:#f07a8e;--chat:#101c30}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Golos Text',system-ui,sans-serif}
-.wrap{max-width:1040px;margin:auto;padding:0 16px}h1,h2{font-family:Unbounded,system-ui,sans-serif;font-weight:600;line-height:1.25;margin:0}
-button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<meta name="claude:search" content="An interactive showcase of Telegram bots and websites, drawn as a street of six shopfronts. A visitor picks a field, compares three designs, then opens a live demo where the website and the bot chat change each other. Uzbek in two scripts, Russian and English.">
+<meta name="description" content="Telegram bot va saytlar: avval sinab köring, keyin buyurtma bering.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Caveat:wght@700&family=Golos+Text:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=PT+Serif:wght@400;700&family=Roboto+Condensed:wght@600;800&family=Roboto+Mono:wght@500;700&family=Roboto+Slab:wght@400;700&family=Sofia+Sans+Condensed:wght@600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shell.css?v=3">
+<link rel="stylesheet" href="demos.css?v=3">
 </head>
 <body>
-<style>
-header{background:#1f4e9c;color:#fff;padding:14px 0 30px;border-bottom:8px solid #0d7f7a}
-.langs{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
-.langs button{background:none;border:1px solid #ffffff66;color:#fff;border-radius:99px;padding:3px 11px;font-size:13px}
-.langs button[aria-pressed=true]{background:#fff;color:#1f4e9c;border-color:#fff}
-header h1{font-size:clamp(22px,4.6vw,38px);margin:22px 0 10px;max-width:19em}header p{margin:0;max-width:34em;opacity:.9}
-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:18px auto}
-nav button{background:var(--card);border:1px solid var(--line);border-radius:14px 14px 4px 4px;padding:10px 12px;text-align:left;font-weight:500}
-nav button span{display:block;font-size:22px}
-nav button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 -4px var(--blue)}
-</style>
-<header><div class="wrap"><div class="langs" id="langs"></div><h1 id="h1"></h1><p id="lead"></p></div></header>
-<nav class="wrap" id="nav"></nav>
-<style>
-.about{margin:4px auto 14px}.about h2{font-size:19px}.about p{margin:4px 0;color:var(--mute)}
-.stage{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:820px){.stage{grid-template-columns:1fr 330px;align-items:start}}
-.stage>div{min-width:0}.cap{font-weight:700;margin-bottom:6px}.cap small{font-weight:400;color:var(--mute);margin-left:8px}
-.site{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.bar{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line)}.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.title{background:var(--teal);color:#fff;padding:12px 14px;font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.stats div{padding:10px 12px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
-.stats b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.stats small{color:var(--mute)}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
-th{font-weight:500;color:var(--mute);font-size:13px}tr.new{animation:in 2s}@keyframes in{from{background:#0d7f7a55}}
-.phone{background:var(--chat);border:6px solid var(--ink);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;height:470px}
-.who{background:var(--card);padding:10px 14px;font-weight:700;border-bottom:1px solid var(--line)}.who small{display:block;font-weight:400;color:var(--teal)}
-.log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.m{background:var(--card);padding:8px 11px;border-radius:14px 14px 14px 3px;max-width:88%;white-space:pre-line}
-.me{align-self:flex-end;background:var(--blue);color:#fff;border-radius:14px 14px 3px 14px}
-@media(prefers-color-scheme:dark){.me{color:#0e1626}}
-.keys{display:grid;gap:6px;padding:8px;background:var(--card);border-top:1px solid var(--line)}
-.keys button{border:1px solid var(--blue);color:var(--blue);background:none;border-radius:9px;padding:8px}
-.order{margin:22px auto 34px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--anor);border-radius:10px;padding:16px}
-.order h2{font-size:17px}.order a{display:inline-block;margin-top:10px;background:var(--anor);color:#fff;text-decoration:none;padding:10px 18px;border-radius:9px;font-weight:700}
-@media(prefers-color-scheme:dark){.order a{color:#0e1626}}
-</style>
-<main class="wrap">
-<div class="about" id="about"></div>
-<div class="stage">
-<div><div class="cap" id="capS"></div><div class="site"><div class="bar"><i></i><i></i><i></i></div><div class="title" id="title"></div><div class="stats" id="stats"></div><div class="scroll"><table id="table"></table></div></div></div>
-<div><div class="cap" id="capB"></div><div class="phone"><div class="who" id="who"></div><div class="log" id="log" aria-live="polite"></div><div class="keys" id="keys"></div></div></div>
-</div>
-<div class="order" id="order"></div>
-</main>
-<script>
-/* Бот манзили: яратилгандан кейин шу ерга @ белгисисиз ёзилади */
-const BOT='vitrina_botsayt_bot';
-/* матнлар: [özbekça, русский, english]; кириллча лотиндан ясалади */
-function cyr(s){return s.replace(/Telegram/g,'Телеграм').replace(/[A-Za-zÖĞŞÇöğşçʼ]+/g,w=>{
- if(['Excel','SMS','QR','Wi','Fi'].includes(w))return w;
- let out='',i=0;const m={a:'а',b:'б',d:'д',e:'е',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з','ö':'ў','ğ':'ғ','ş':'ш','ç':'ч','ʼ':'ъ',c:'с',w:'в'};
- while(i<w.length){const two=w.slice(i,i+2).toLowerCase(),ch=w[i],l=ch.toLowerCase();let r,n=1;
-  if({yo:'ё',yu:'ю',ya:'я',ye:'е'}[two]){r={yo:'ё',yu:'ю',ya:'я',ye:'е'}[two];n=2}
-  else if(l==='e'&&(i===0||'aeiouö'.includes(w[i-1].toLowerCase())))r='э';
-  else r=m[l]??ch;
-  out+=ch!==l?r.toUpperCase():r;i+=n}
- return out})}
-const LANGS=[['cy','Ўзбекча'],['la','Özbekça'],['ru','Русский'],['en','English']];
-let lang='la',cur=0;
-const t=a=>!Array.isArray(a)?a:lang==='ru'?a[1]:lang==='en'?a[2]:lang==='cy'?cyr(a[0]):a[0];
-const U={
-h1:['Telegram bot va sayt: avval sinab köring, keyin buyurtma bering','Телеграм-бот и сайт: сначала попробуйте, потом заказывайте','Telegram bot and website: try it first, then order'],
-lead:['Soha tanlang. Botdagi tugmani bosing va saytda yozuv paydo bölişini köring.','Выберите сферу. Нажмите кнопку в боте и посмотрите, как запись появится на сайте.','Pick your field. Press a button in the bot and watch the record appear on the website.'],
-site:['Sayt','Сайт','Website'],bot:['Bot','Бот','Bot'],demo:['namuna, maʼlumotlar öylab topilgan','демо, данные вымышлены','demo, sample data'],
-online:['onlayn','онлайн','online'],hi:['Assalomu alaykum! Nima qilamiz?','Здравствуйте! Что сделаем?','Hello! What shall we do?'],
-oh:['Sizga ham şunday bot va sayt kerakmi?','Нужны такие же бот и сайт?','Want a bot and site like these?'],
-op:['Narxi vazifaga qarab kelişiladi.','Цена зависит от задачи и обсуждается.','The price depends on the task and is agreed with you.'],
-ob:['Buyurtma qoldiriş','Оставить заявку','Send a request'],
-soon:['Buyurtma boti tez orada ulanadi.','Бот для заявок скоро подключим.','The request bot is coming soon.']};
-const NEW=['Yangi','Новый','New'],DONE=['Bajarildi','Выполнено','Done'],WAIT=['Kutilmoqda','Ожидает','Pending'];
-/* демо: cols; rows; stats [ном, қиймат]; acts [тугма, жавоб, янги қатор, stats қўшимчаси] */
-const D=[
-{ic:'🛒',n:['Dökon','Магазин','Shop'],d:['Savdo, ombor va qarzlar bitta joyda.','Продажи, склад и долги в одном месте.','Sales, stock and debts in one place.'],
-cols:[['Mahsulot','Товар','Item'],['Soni','Кол-во','Qty'],['Summa','Сумма','Total']],
-rows:[[['Un 50 kg','Мука 50 кг','Flour 50 kg'],'2','520 000'],[['Yoğ 5 l','Масло 5 л','Oil 5 l'],'3','285 000']],
-st:[[['Bugungi savdo','Продажи сегодня','Sales today'],805000],[['Çeklar','Чеки','Receipts'],2],[['Tugayapti','Заканчивается','Running low'],3]],
-a:[[['Savdo yoziş','Записать продажу','Record a sale'],['Yozildi: şakar 10 kg, 130 000 söm.','Записано: сахар 10 кг, 130 000 сум.','Saved: sugar 10 kg, 130,000 UZS.'],[['Şakar 10 kg','Сахар 10 кг','Sugar 10 kg'],'1','130 000'],[130000,1,0]],
-[['Qoldiqni köriş','Показать остатки','Check stock'],['Kam qolgan: un 4 qop, şakar 20 kg, çoy 6 quti.','Мало: мука 4 мешка, сахар 20 кг, чай 6 коробок.','Low: flour 4 sacks, sugar 20 kg, tea 6 boxes.']]]},
-{ic:'📅',n:['Buyurtma va yoziliş','Заказы и запись','Orders and booking'],d:['Sartaroşxona, ustaxona va xizmatlar uçun.','Для салонов, мастерских и услуг.','For salons, workshops and services.'],
-cols:[['Mijoz','Клиент','Client'],['Vaqt','Время','Time'],['Holat','Статус','Status']],
-rows:[['Aziz','10:00',DONE],['Madina','11:30',WAIT]],
-st:[[['Bugun','Сегодня','Today'],2],[['Boş vaqt','Свободно','Free slots'],5],[['Bekor','Отмены','Cancelled'],0]],
-a:[[['Soat 15:00 ga yozilaman','Записаться на 15:00','Book 15:00'],['Yozildingiz: bugun 15:00. 1 soat oldin eslatamiz.','Вы записаны: сегодня 15:00. Напомним за час.','Booked: today 15:00. We will remind you an hour before.'],['Sardor','15:00',NEW],[1,-1,0]],
-[['Manzil qayerda?','Где вы находитесь?','Where are you?'],['Markaziy köça, 12-uy. Har kuni 9:00 dan 19:00 gaça.','Центральная улица, 12. Ежедневно 9:00–19:00.','12 Central Street. Daily 9:00–19:00.']]]},
-{ic:'🎓',n:['Öquv markazi','Учебный центр','Learning center'],d:['Guruhlar, davomat va tölovlar.','Группы, посещаемость и оплата.','Groups, attendance and payments.'],
-cols:[['Öquvçi','Ученик','Student'],['Guruh','Группа','Group'],['Holat','Статус','Status']],
-rows:[['Dilnoza',['Ingliz tili','Английский','English'],['Tölagan','Оплачено','Paid']],['Jasur',['Matematika','Математика','Maths'],WAIT]],
-st:[[['Öquvçilar','Ученики','Students'],48],[['Guruhlar','Группы','Groups'],4],[['Qarzdorlar','Должники','Unpaid'],6]],
-a:[[['Kursga yozilaman','Записаться на курс','Join a course'],['Arizangiz qabul qilindi. Sinov darsi şanba kuni 10:00 da.','Заявка принята. Пробный урок в субботу в 10:00.','Request received. Trial lesson on Saturday at 10:00.'],['Kamola',['Ingliz tili','Английский','English'],NEW],[1,0,0]],
-[['Dars jadvali','Расписание','Timetable'],['Ingliz tili: du, çor, ju 15:00.\nMatematika: se, pay, şan 14:00.','Английский: пн, ср, пт 15:00.\nМатематика: вт, чт, сб 14:00.','English: Mon, Wed, Fri 15:00.\nMaths: Tue, Thu, Sat 14:00.']]]},
-{ic:'🩺',n:['Xususiy klinika','Частная клиника','Private clinic'],d:['Qabulga yoziliş va navbat.','Запись на приём и очередь.','Appointments and queue.'],
-cols:[['Bemor','Пациент','Patient'],['Şifokor','Врач','Doctor'],['Vaqt','Время','Time']],
-rows:[['A-014',['Terapevt','Терапевт','GP'],'09:30'],['A-015',['Pediatr','Педиатр','Paediatrician'],'10:00']],
-st:[[['Navbatda','В очереди','In queue'],2],[['Şifokorlar','Врачи','Doctors'],3],[['Boş vaqt','Свободно','Free slots'],9]],
-a:[[['Pediatrga yozilaman','Записаться к педиатру','Book a paediatrician'],['Navbat raqamingiz A-016, soat 10:30.','Ваш номер A-016, время 10:30.','Your number is A-016, at 10:30.'],['A-016',['Pediatr','Педиатр','Paediatrician'],'10:30'],[1,0,-1]],
-[['Narxlar','Цены','Prices'],['Narxlarni klinika özi kiritadi va istalgan vaqtda özgartiradi.','Цены вносит сама клиника и меняет в любой момент.','The clinic enters its own prices and can change them any time.']]]},
-{ic:'💊',n:['Dorixona','Аптека','Pharmacy'],d:['Qoldiq va yaroqlilik muddati nazorati.','Контроль остатков и сроков годности.','Stock and expiry date control.'],
-cols:[['Nomi','Название','Name'],['Qoldiq','Остаток','Stock'],['Muddati','Годен до','Expires']],
-rows:[[['Paratsetamol','Парацетамол','Paracetamol'],'120','05.2028'],[['Yod eritmasi','Раствор йода','Iodine'],'8','02.2027']],
-st:[[['Turlar','Позиции','Products'],2],[['Muddati yaqin','Скоро истекают','Expiring soon'],1],[['Kam qolgan','Мало','Low'],1]],
-a:[[['Kirim qöşiş','Добавить приход','Add delivery'],['Qabul qilindi: bint, 200 dona.','Принято: бинт, 200 штук.','Received: bandage, 200 pcs.'],[['Bint','Бинт','Bandage'],'200','11.2029'],[1,0,0]],
-[['Muddati yaqinlar','Что истекает','What is expiring'],['Yod eritmasi: 02.2027, 8 dona. Avval şuni soting.','Раствор йода: 02.2027, 8 штук. Продавайте первым.','Iodine: 02.2027, 8 pcs. Sell these first.']]]},
-{ic:'🏛️',n:['Muassasa topşiriqlari','Поручения учреждения','Office tasks'],d:['Kim, nimani, qaçongaça bajarişi körinib turadi.','Видно, кто, что и к какому сроку делает.','See who does what and by when.'],
-cols:[['Topşiriq','Поручение','Task'],['Masʼul','Ответственный','Owner'],['Holat','Статус','Status']],
-rows:[[['Oylik hisobot','Месячный отчёт','Monthly report'],['Statistik','Статистик','Statistician'],DONE],[['Yiğiliş bayoni','Протокол','Minutes'],['Kotib','Секретарь','Secretary'],WAIT]],
-st:[[['Jami','Всего','Total'],2],[['Bajarilgan','Выполнено','Done'],1],[['Kechikkan','Просрочено','Overdue'],0]],
-a:[[['Topşiriq beriş','Дать поручение','Assign a task'],['Yuborildi. Muddatdan 1 kun oldin eslatma boradi.','Отправлено. За день до срока придёт напоминание.','Sent. A reminder goes out a day before the deadline.'],[['Reja tuziş','Составить план','Draft a plan'],['Bölim mudiri','Зав. отделом','Head of unit'],NEW],[1,0,0]],
-[['Kim kechikdi?','Кто просрочил?','Who is late?'],['Hozirça kechikkanlar yöq.','Просрочек пока нет.','Nothing is overdue yet.']]]}];
-let added=[],chat=[];
-const $=id=>document.getElementById(id),E=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
-const B=(txt,on,press)=>{const b=E('button',txt);b.type='button';b.onclick=on;if(press!=null)b.setAttribute('aria-pressed',press);return b};
-function draw(fresh){const d=D[cur];document.documentElement.lang={cy:'uz-Cyrl',la:'uz-Latn'}[lang]||lang;
- $('langs').replaceChildren(...LANGS.map(([k,l])=>B(l,()=>{lang=k;draw()},k===lang)));
- $('h1').textContent=t(U.h1);$('lead').textContent=t(U.lead);
- $('nav').replaceChildren(...D.map((x,i)=>{const b=B(t(x.n),()=>{cur=i;added=[];chat=[];draw()},i===cur);b.prepend(E('span',x.ic));return b}));
- $('about').replaceChildren(E('h2',t(d.n)),E('p',t(d.d)));
- $('capS').replaceChildren(t(U.site),E('small',t(U.demo)));$('capB').textContent=t(U.bot);
- $('title').textContent=d.ic+' '+t(d.n);
- $('stats').replaceChildren(...d.st.map(([n,v],i)=>{const sum=added.reduce((s,k)=>s+d.a[k][3][i],v),x=E('div');x.append(E('b',sum.toLocaleString('ru-RU')),E('small',t(n)));return x}));
- const tr=(cells,tag,cls)=>{const r=E('tr',null,cls);cells.forEach(c=>r.append(E(tag,t(c))));return r};
- $('table').replaceChildren(tr(d.cols,'th'),...d.rows.map(r=>tr(r,'td')),...added.map((k,i)=>tr(d.a[k][2],'td',fresh&&i===added.length-1?'new':'')));
- $('who').replaceChildren(t(d.n)+' bot',E('small',t(U.online)));
- $('log').replaceChildren(E('div',t(U.hi),'m'),...chat.flatMap(k=>[E('div',t(d.a[k][0]),'m me'),E('div',t(d.a[k][1]),'m')]));
- $('log').scrollTop=1e6;
- $('keys').replaceChildren(...d.a.map((a,k)=>B(t(a[0]),()=>{chat.push(k);const add=a[2]&&!added.includes(k);if(add)added.push(k);draw(add)})));
- const o=[E('h2',t(U.oh)),E('p',t(U.op))];
- if(BOT){const a=E('a',t(U.ob));a.href='https://t.me/'+BOT+'?start=p'+cur;a.target='_blank';a.rel='noopener';o.push(a)}else o.push(E('p',t(U.soon)));
- $('order').replaceChildren(...o)}
-draw();
-</script>
+<div id="app"></div>
+<script src="core.js?v=3"></script>
+<script src="d1.js?v=3"></script>
+<script src="d2.js?v=3"></script>
+<script src="d3.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
